@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#10131d" />
+<title>V-ZEARTH | Beast Battle</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+  :root{--bg:#10131d;--panel:#1b2130;--panel2:#242d40;--line:#3a4861;--text:#f3f5ff;--muted:#aab5ca;--gold:#ffd166;--green:#72e0a2;--red:#ff7185;--purple:#b69cff;}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -20%,#293653 0,#10131d 48%);color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh}
+  button{font:inherit;cursor:pointer;border:0;color:inherit} .wrap{max-width:1120px;margin:auto;padding:18px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;display:grid;place-items:center;background:#293650;border:2px solid #6c83a9;border-radius:12px;font-size:25px;box-shadow:0 4px 0 #101522}
+  .brand h1{font:14px 'Press Start 2P',monospace;line-height:1.7;margin:0;color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:900}
+  .wallet{background:#242b3b;border:2px solid #56627a;padding:10px 14px;border-radius:12px;font-weight:900;color:var(--gold);box-shadow:0 4px 0 #0b0e16;white-space:nowrap}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#20283a;border:1px solid var(--line);padding:10px 15px;border-radius:9px;font-weight:900;color:var(--muted)}.tab.active{background:var(--gold);color:#25202a;border-color:var(--gold)}
+  .page{display:none}.page.active{display:block}.panel{background:linear-gradient(180deg,#202a3d,#192131);border:2px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 7px 0 #090c13;margin-bottom:16px}
+  h2{font:12px 'Press Start 2P',monospace;color:var(--gold);line-height:1.8;margin:0 0 14px}h3{margin:0 0 6px;font-size:18px}.muted{color:var(--muted)}.small{font-size:12px}.tag{display:inline-block;padding:5px 8px;border-radius:6px;background:#34425c;color:#dbe6ff;font-size:11px;font-weight:900;margin:2px}.tag.green{background:#1e503d;color:#a6f5c6}.tag.purple{background:#443465;color:#d8c7ff}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.zeart-card{background:#222c40;border:2px solid #43516b;border-radius:13px;padding:14px;cursor:pointer;transition:.15s;position:relative}.zeart-card:hover{transform:translateY(-2px);border-color:var(--gold)}.zeart-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16644}.sprite{height:130px;display:grid;place-items:center;font-size:82px;image-rendering:pixelated;background:linear-gradient(135deg,#2c3b51,#1a2435);border-radius:10px;margin-bottom:12px;position:relative;overflow:hidden}.sprite:after{content:'';position:absolute;bottom:12px;width:80px;height:12px;background:#111827;filter:blur(5px);border-radius:50%}.sprite span{z-index:1;filter:drop-shadow(4px 5px 0 #111)}.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .btn{padding:11px 14px;border-radius:9px;font-weight:900;background:#52698e;box-shadow:0 4px 0 #26364f}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #26364f}.btn.primary{background:var(--gold);color:#28212b;box-shadow:0 4px 0 #9c7429}.btn.green{background:#54c88b;color:#10281d;box-shadow:0 4px 0 #26734b}.btn.dark{background:#303c53;box-shadow:0 4px 0 #151d2b}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .arena{background:linear-gradient(#283b50,#263c45 56%,#334d43 56%,#1f392f);border:3px solid #667c91;border-radius:14px;min-height:250px;padding:18px;position:relative;overflow:hidden}.arena:before{content:'';position:absolute;inset:55% 0 0;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 28px);opacity:.5}.fighters{display:flex;justify-content:space-between;align-items:end;position:relative;z-index:1;min-height:205px}.fighter{text-align:center;width:45%}.fighter .emoji{font-size:76px;filter:drop-shadow(4px 5px 0 #17202b)}.fighter.enemy .emoji{transform:scaleX(-1)}.fighter strong{display:block;font-size:13px;text-shadow:1px 2px #111}.hp{height:12px;background:#111827;border:2px solid #66758b;border-radius:20px;overflow:hidden;margin:7px 0}.hp span{display:block;height:100%;background:linear-gradient(90deg,#55d78d,#b8ed7c);width:100%;transition:width .25s}.hp.enemyhp span{background:linear-gradient(90deg,#ff617a,#ffb36c)}.status{font-size:11px;color:#d5deef}.battle-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.skill{background:#2a3650;border:1px solid #536887;border-radius:10px;padding:12px;text-align:left;min-height:72px}.skill b{display:block;color:#fff;font-size:13px}.skill small{display:block;color:#b9c7dc;margin-top:4px}.skill:disabled{opacity:.38;cursor:not-allowed}.log{height:86px;overflow:auto;background:#111827;border:1px solid #3b4a62;border-radius:9px;padding:10px;color:#cbd6e8;font-size:12px;line-height:1.6;margin-top:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#151d2b;border:1px solid #3c4a61;padding:10px;border-radius:9px;text-align:center}.stat b{display:block;font-size:18px;color:var(--gold)}.stat small{color:var(--muted)}.shop-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#222c40;padding:13px;border:1px solid #45536b;border-radius:10px;margin:9px 0}.notice{border-left:4px solid var(--gold);background:#2a2c32;padding:10px 12px;border-radius:6px;color:#e6dfc9;font-size:12px;line-height:1.5}.footer{text-align:center;color:#71809a;font-size:11px;padding:18px}
+  @media(max-width:620px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.brand h1{font-size:11px}.fighter .emoji{font-size:60px}.arena{min-height:220px}.battle-controls{grid-template-columns:1fr 1fr}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="brand-mark">⚔️</div><div><h1>V-ZEARTH</h1><small>BEAST BATTLE • DEMO</small></div></div>
+  <div class="wallet">🪙 <span id="zk">100</span> ZK</div>
+</header>
+<nav>
+  <button class="tab active" data-page="home">BERANDA</button>
+  <button class="tab" data-page="roster">ZEART</button>
+  <button class="tab" data-page="battle">BERTARUNG</button>
+  <button class="tab" data-page="shop">TOKO ZK</button>
+</nav>
+
+<section class="page active" id="home">
+  <div class="panel">
+    <h2>SELAMAT DATANG, PENJELAJAH!</h2>
+    <p class="muted">Masuki dunia V-ZEARTH, kumpulkan ZEART, latih kekuatan mereka, dan menangkan pertarungan.</p>
+    <div class="row"><div><span class="tag green">2 ZEART TERSEDIA</span><span class="tag purple">PIXEL RPG</span></div><button class="btn primary" onclick="showPage('roster')">LIHAT ZEART →</button></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><h2>ZEART PILIHAN</h2><div class="sprite"><span>🦖</span></div><h3>Riomu</h3><span class="tag green">ALAM</span><p class="small muted">Dinosaurus berekor gada. Petarung jarak dekat dengan serangan pengunci gerak.</p></div>
+    <div class="panel"><h2>ZEART PILIHAN</h2><div class="sprite"><span>🐉</span></div><h3>Dragon Black</h3><span class="tag purple">KEGELAPAN</span><p class="small muted">Naga hitam yang tumbuh semakin besar dan menguasai serangan kegelapan.</p></div>
+  </div>
+  <div class="notice">Ini adalah prototipe awal. Pertarungan melawan BOT sudah bisa dicoba. Mode pemain random online dan pembayaran toko ZK memerlukan backend serta integrasi tambahan.</div>
+</section>
+
+<section class="page" id="roster">
+  <div class="panel"><h2>KOLEKSI ZEART</h2><p class="muted small">Pilih ZEART untuk melihat kemampuan dan melakukan upgrade.</p><div class="grid" id="rosterGrid"></div></div>
+  <div class="panel" id="detailPanel"><h2>DETAIL ZEART</h2><p class="muted">Pilih salah satu ZEART di atas.</p></div>
+</section>
+
+<section class="page" id="battle">
+  <div class="panel"><div class="row"><h2>ARENA PERTARUNGAN</h2><span class="tag">MODE BOT</span></div>
+    <div class="row" style="margin-bottom:10px"><label class="small muted" for="fighterSelect">Pilih ZEART kamu:</label><select id="fighterSelect" class="btn dark" onchange="selectBattleFighter(this.value)"><option value="riomu">Riomu</option><option value="dragon">Dragon Black</option></select></div>
+    <div class="arena"><div class="fighters">
+      <div class="fighter"><div class="emoji" id="playerEmoji">🦖</div><strong id="playerName">RIOMU</strong><div class="hp"><span id="playerHpBar"></span></div><div class="status" id="playerHpText">100 / 100 HP</div></div>
+      <div style="font:10px 'Press Start 2P';color:#ffe08a;align-self:center">VS</div>
+      <div class="fighter enemy"><div class="emoji" id="enemyEmoji">🐺</div><strong id="enemyName">BOT WILD</strong><div class="hp enemyhp"><span id="enemyHpBar"></span></div><div class="status" id="enemyHpText">100 / 100 HP</div></div>
+    </div></div>
+    <div class="row" style="margin-top:12px"><span class="muted small" id="battleState">Tekan MULAI untuk memulai pertarungan.</span><button class="btn primary" id="startBtn" onclick="startBattle()">MULAI BATTLE</button></div>
+    <div class="battle-controls" id="skillButtons"></div>
+    <div class="log" id="battleLog">Arena siap. Pilih ZEART, lalu mulai pertarungan melawan BOT.</div>
+  </div>
+</section>
+
+<section class="page" id="shop">
+  <div class="panel"><h2>ZEART STORE</h2><p class="muted small">ZEART KOIN (ZK) digunakan untuk upgrade ZEART.</p>
+    <div class="shop-item"><div><b>100 ZEART KOIN</b><div class="small muted">Paket pemula</div></div><b style="color:var(--gold)">Demo</b></div>
+    <div class="shop-item"><div><b>500 ZEART KOIN</b><div class="small muted">Paket petualang</div></div><b style="color:var(--gold)">Demo</b></div>
+    <div class="shop-item"><div><b>1.000 ZEART KOIN</b><div class="small muted">Paket besar</div></div><b style="color:var(--gold)">Demo</b></div>
+    <div class="notice">Top up dengan uang sungguhan belum aktif. Jangan melakukan pembayaran dari halaman demo ini. Fitur transaksi harus dibuat aman melalui backend sebelum dipublikasikan.</div>
+  </div>
+</section>
+<div class="footer">V-ZEARTH • PROTOTIPE GAME LUCKY STUDIO GROUP</div>
+</div>
+<script>
+const zearts={
+ riomu:{id:'001',name:'Riomu',element:'Alam',emoji:'🦖',level:1,hp:120,damage:13,description:'Dinosaurus berekor gada besar. Mengandalkan serangan fisik dan hentakan tanah.',passive:'Tail Smash',passiveDesc:'Menyerang lawan menggunakan ekor bergada.',skills:[{name:'Head Charge',desc:'Menyeruduk lawan.',cd:4,damage:22},{name:'Rolling Smash',desc:'Menggelinding dan menabrak lawan.',cd:6,damage:28},{name:'Earth Stomp',desc:'Menghentakkan tanah dan membuat musuh tidak bisa bergerak selama 2 detik.',cd:20,damage:18,stun:2}]},
+ dragon:{id:'002',name:'Dragon Black',element:'Kegelapan',emoji:'🐉',level:1,hp:105,damage:15,description:'Naga hitam kecil yang akan berevolusi menjadi naga besar.',passive:'Dark Claw',passiveDesc:'Mencakar lawan sebagai serangan dasar.',skills:[{name:'Black Fireball',desc:'Meludahkan bola api hitam.',cd:5,damage:24},{name:'Dark Flight',desc:'Terbang lalu menyerang lawan.',cd:4,damage:27},{name:'Black Mist',desc:'Mengeluarkan kabut hitam yang menyerang musuh.',cd:40,damage:38,ultimate:true}]}
+};
+let zk=100,selected='riomu',battle=null,cooldowns=[0,0,0],timer=null;
+const $=id=>document.getElementById(id);
+function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));if(page==='roster')renderRoster();if(page==='battle')renderSkills();}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
+function updateWallet(){$('zk').textContent=zk}
+function renderRoster(){
+ $('rosterGrid').innerHTML=Object.entries(zearts).map(([key,z])=>`<div class="zeart-card ${selected===key?'selected':''}" onclick="selectZeart('${key}')"><div class="sprite"><span>${z.emoji}</span></div><div class="card-meta"><h3>${z.name}</h3><span class="tag ${key==='riomu'?'green':'purple'}">${z.element}</span></div><p class="small muted">Level ${z.level} • ${z.hp} HP</p></div>`).join('');renderDetail();
+}
+function selectZeart(key){selected=key;renderRoster()}
+function renderDetail(){const z=zearts[selected];$('detailPanel').innerHTML=`<h2>ZEART #${z.id} — ${z.name.toUpperCase()}</h2><div class="row"><div style="font-size:72px">${z.emoji}</div><div style="flex:1"><span class="tag ${selected==='riomu'?'green':'purple'}">${z.element}</span><span class="tag">LEVEL ${z.level}</span><p class="small muted">${z.description}</p></div></div><div class="stats"><div class="stat"><b>${z.hp}</b><small>HP</small></div><div class="stat"><b>${z.damage}</b><small>Damage dasar</small></div><div class="stat"><b>${z.level}</b><small>Level</small></div></div><p><b>Pasif — ${z.passive}</b><br><span class="small muted">${z.passiveDesc}</span></p><h3>Kemampuan</h3>${z.skills.map((s,i)=>`<p class="small">${i+1}. <b>${s.name}</b> — ${s.desc} <span class="muted">(Cooldown ${s.cd} detik)</span></p>`).join('')}<div class="notice">Upgrade berikutnya: 50 ZK. Saat mencapai Level 2, ZEART memasuki tahap evolusi. Desain bentuk evolusi akan ditentukan kemudian.</div><button class="btn primary" style="margin-top:12px" onclick="upgradeZeart()">UPGRADE — 50 ZK</button>`}
+function upgradeZeart(){let z=zearts[selected];if(zk<50){alert('ZEART KOIN tidak cukup!');return}if(z.level>=2){alert('Prototipe ini baru menyediakan evolusi pertama.');return}zk-=50;z.level++;z.hp+=25;z.damage+=5;updateWallet();renderRoster();alert(z.name+' mencapai Level 2 dan memasuki tahap evolusi!')}
+function selectBattleFighter(key){selected=key;renderSkills();if(battle&&!battle.over)resetBattle(false)}
+function renderSkills(){const z=zearts[$('fighterSelect').value];$('playerEmoji').textContent=z.emoji;$('playerName').textContent=z.name.toUpperCase();$('skillButtons').innerHTML=z.skills.map((s,i)=>`<button class="skill" id="skill${i}" onclick="useSkill(${i})" disabled><b>${i===2?'★ ':''}${s.name}</b><small>${s.desc}</small><small>Cooldown: ${s.cd}s</small></button>`).join('')}
+function log(msg){const el=$('battleLog');el.innerHTML+=`<br>› ${msg}`;el.scrollTop=el.scrollHeight}
+function startBattle(){if(timer)clearInterval(timer);const key=$('fighterSelect').value,z=zearts[key];battle={key,playerHp:z.hp,playerMax:z.hp,enemyHp:100,enemyMax:100,over:false,stunned:0};cooldowns=[0,0,0];$('enemyEmoji').textContent='🐺';$('enemyName').textContent='BOT WILD';$('battleLog').textContent='Pertarungan dimulai! BOT WILD muncul.';$('battleState').textContent='Giliran kamu — gunakan kemampuan!';$('startBtn').textContent='ULANGI BATTLE';renderSkills();document.querySelectorAll('.skill').forEach(b=>b.disabled=false);updateBattle();}
+function updateBattle(){if(!battle)return;$('playerHpBar').style.width=Math.max(0,battle.playerHp/battle.playerMax*100)+'%';$('enemyHpBar').style.width=Math.max(0,battle.enemyHp/battle.enemyMax*100)+'%';$('playerHpText').textContent=Math.max(0,battle.playerHp)+' / '+battle.playerMax+' HP';$('enemyHpText').textContent=Math.max(0,battle.enemyHp)+' / '+battle.enemyMax+' HP';}
+function useSkill(i){if(!battle||battle.over)return;if(cooldowns[i]>0){log('Kemampuan masih cooldown '+cooldowns[i]+' detik.');return}const z=zearts[battle.key],s=z.skills[i];battle.enemyHp-=s.damage;cooldowns[i]=s.cd;log(z.name+' menggunakan '+s.name+' dan memberi '+s.damage+' damage!');if(s.stun)battle.stunned=s.stun;updateBattle();if(battle.enemyHp<=0){finishBattle(true);return}document.querySelectorAll('.skill').forEach((b,j)=>b.disabled=cooldowns[j]>0);$('battleState').textContent='BOT sedang bersiap...';setTimeout(enemyTurn,650);}
+function enemyTurn(){if(!battle||battle.over)return;const z=zearts[battle.key];if(battle.stunned>0){log('BOT terkena efek stun dan kehilangan giliran!');battle.stunned=0}else{let dmg=12+Math.floor(Math.random()*8);battle.playerHp-=dmg;log('BOT WILD menyerang dan memberi '+dmg+' damage.')}updateBattle();if(battle.playerHp<=0){finishBattle(false);return}$('battleState').textContent='Giliran kamu!';}
+function finishBattle(win){battle.over=true;document.querySelectorAll('.skill').forEach(b=>b.disabled=true);if(win){const reward=25;zk+=reward;updateWallet();$('battleState').textContent='MENANG! +'+reward+' ZK';log('Kamu menang dan mendapatkan '+reward+' ZEART KOIN!')}else{$('battleState').textContent='KALAH! Coba lagi.';log('Kamu kalah. Latih ZEART-mu dan coba lagi!')}}
+// Cooldown berjalan per detik selama battle berlangsung.
+setInterval(()=>{if(!battle||battle.over)return;cooldowns=cooldowns.map(v=>Math.max(0,v-1));document.querySelectorAll('.skill').forEach((b,i)=>{b.disabled=cooldowns[i]>0;b.querySelector('small:last-child').textContent=cooldowns[i]>0?'Siap dalam '+cooldowns[i]+' detik':'Siap digunakan'});},1000);
+renderRoster();renderSkills();updateWallet();
+</script>
+</body>
+</html>
